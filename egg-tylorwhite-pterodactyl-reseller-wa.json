@@ -1,0 +1,87 @@
+{
+  "_comment": "Import in Pterodactyl Admin > Nests/Eggs > Import Egg, or just use an existing Node.js egg (SPARTA-28 egg 15). Upload zip contents, start, answer console prompts.",
+  "author": "Tylor White",
+  "config": {
+    "files": "{}",
+    "logs": "{}",
+    "startup": "{\r\n    \"done\": \"reseller running\"\r\n}",
+    "stop": "^C"
+  },
+  "description": "WhatsApp bot that sells and provisions Pterodactyl panel servers (Monthly $1.50, Lifetime $10). Owner links own WhatsApp number by pairing code.",
+  "docker_images": {
+    "Node.js 20": "ghcr.io/pterodactyl/yolks:nodejs_20",
+    "Node.js 22": "ghcr.io/pterodactyl/yolks:nodejs_22"
+  },
+  "exported_at": "2026-12-30T00:00:00+03:00",
+  "features": null,
+  "file_denylist": [],
+  "meta": {
+    "update_url": null,
+    "version": "PTDL_v2"
+  },
+  "name": "TylorWhite Pterodactyl Reseller WA",
+  "scripts": {
+    "installation": {
+      "container": "node:20-alpine",
+      "entrypoint": "bash",
+      "script": "#!/bin/bash\ncd /mnt/server\nnpm install --omit=dev --no-audit --no-fund || true\n"
+    }
+  },
+  "startup": "npm install --omit=dev --no-audit --no-fund; node src/index.js",
+  "variables": [
+    {
+      "default_value": "",
+      "description": "Owner WhatsApp number with country code. Leave empty to be prompted in console.",
+      "env_variable": "OWNER_NUMBER",
+      "name": "Owner WhatsApp Number",
+      "rules": "nullable|string|max:20",
+      "user_editable": true,
+      "user_viewable": true
+    },
+    {
+      "default_value": "https://panel.sparta28-panel.boxd.sh",
+      "description": "Panel where buyer servers are created.",
+      "env_variable": "PTERODACTYL_URL",
+      "name": "Pterodactyl Panel URL",
+      "rules": "nullable|string|max:200",
+      "user_editable": true,
+      "user_viewable": true
+    },
+    {
+      "default_value": "",
+      "description": "Admin > Application API (Servers/Users Read&Write). Keep secret.",
+      "env_variable": "PTERODACTYL_API_KEY",
+      "name": "Pterodactyl Application API Key",
+      "rules": "nullable|string|max:200",
+      "user_editable": true,
+      "user_viewable": false
+    },
+    {
+      "default_value": "15",
+      "description": "Egg deployed for buyers (SPARTA-28 = 15).",
+      "env_variable": "PTERO_EGG_ID",
+      "name": "Egg ID",
+      "rules": "nullable|string|max:10",
+      "user_editable": true,
+      "user_viewable": true
+    },
+    {
+      "default_value": "1",
+      "description": "Location deployed for buyers.",
+      "env_variable": "PTERO_LOCATION_ID",
+      "name": "Location ID",
+      "rules": "nullable|string|max:10",
+      "user_editable": true,
+      "user_viewable": true
+    },
+    {
+      "default_value": "",
+      "description": "Shown to buyers.",
+      "env_variable": "PAYMENT_INFO",
+      "name": "Payment Info",
+      "rules": "nullable|string|max:500",
+      "user_editable": true,
+      "user_viewable": true
+    }
+  ]
+}

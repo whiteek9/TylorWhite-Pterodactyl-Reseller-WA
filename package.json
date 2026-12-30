@@ -1,0 +1,11 @@
+{
+  "name": "tylorwhite-pterodactyl-reseller-wa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tylor White Pterodactyl reseller — WhatsApp bot that sells and provisions Pterodactyl panel servers. Owner: Tylor White.",
+  "main": "src/index.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node src/index.js", "test": "node --test test/*.test.js" },
+  "license": "UNLICENSED",
+  "dependencies": { "@whiskeysockets/baileys": "^6.7.18" }
+}
